@@ -1,0 +1,27 @@
+<article class="post-card" id="<%= dom_id post %>">
+  <div class="post-card-top">
+    <span class="category-chip"><%= post.category %></span>
+    <% if post.featured? %>
+      <span class="status-chip">Featured</span>
+    <% end %>
+  </div>
+
+  <h3><%= link_to post.title, post %></h3>
+  <p><%= post.summary %></p>
+
+  <footer class="post-card-footer">
+    <div class="author-line">
+      <span class="avatar"><%= post_initials(post) %></span>
+      <span>
+        <strong><%= post.author %></strong>
+        <small><%= post.display_date %> · <%= post.estimated_reading_time %></small>
+      </span>
+    </div>
+
+    <div class="compact-actions">
+      <%= link_to "Read", post, class: "icon-link btn-read" %>
+      <%= link_to "Edit", edit_post_path(post), class: "icon-link btn-edit" %>
+      <%= button_to "Delete", post, method: :delete, class: "icon-link danger btn-delete", form: { data: { turbo_confirm: "Delete this post?" } } %>
+    </div>
+  </footer>
+</article>

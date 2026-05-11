@@ -1,0 +1,39 @@
+<main class="page-shell article-shell">
+  <div class="back-row">
+    <%= link_to "Back to archive", posts_path, class: "text-link back-link" %>
+  </div>
+
+  <article class="article-view">
+    <header class="article-header">
+      <div class="feature-meta">
+        <span class="category-chip"><%= @post.category %></span>
+        <span><%= @post.display_date %></span>
+        <span><%= @post.estimated_reading_time %></span>
+      </div>
+
+      <h1><%= @post.title %></h1>
+      <% if @post.deck.present? %>
+        <p class="article-deck"><%= @post.deck %></p>
+      <% end %>
+
+      <div class="article-byline">
+        <span class="avatar large"><%= post_initials(@post) %></span>
+        <span>
+          <strong><%= @post.author %></strong>
+          <small><%= @post.featured? ? "Featured essay" : "Archive post" %></small>
+        </span>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <% article_paragraphs(@post).each do |paragraph| %>
+        <p><%= paragraph %></p>
+      <% end %>
+    </div>
+  </article>
+
+  <aside class="article-toolbar" aria-label="Post actions">
+    <%= link_to "Edit", edit_post_path(@post), class: "btn btn-primary btn-edit" %>
+    <%= button_to "Delete", @post, method: :delete, class: "btn btn-danger btn-delete", form: { data: { turbo_confirm: "Delete this post?" } } %>
+  </aside>
+</main>

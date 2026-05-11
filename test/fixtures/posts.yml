@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Designing readable CRUD
+  deck: A compact fixture deck
+  body: This fixture body keeps controller tests valid.
+  author: Test Editor
+  category: Rails
+  published_at: 2026-05-11 11:30:01
+  reading_minutes: 3
+  featured: false
+
+two:
+  title: Featured fixture
+  deck: A second compact fixture deck
+  body: This second fixture body keeps the archive populated.
+  author: Test Writer
+  category: Design
+  published_at: 2026-05-11 11:30:01
+  reading_minutes: 2
+  featured: true

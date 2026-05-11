@@ -1,0 +1,65 @@
+<main class="page-shell">
+  <section class="index-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Fresh perspectives</p>
+      <h1>Ideas, notes, and field reports for thoughtful builders.</h1>
+      <p class="hero-lede">A Rails-powered editorial space with polished CRUD flows, fast scanning, and a writing-first visual system.</p>
+    </div>
+
+    <%= form_with url: posts_path, method: :get, class: "search-panel" do |form| %>
+      <%= form.label :q, "Search archive", class: "field-label" %>
+      <div class="search-row">
+        <%= form.search_field :q, value: @query, placeholder: "Search by title, author, or topic", class: "search-input" %>
+        <%= form.submit "Search", class: "btn btn-dark" %>
+      </div>
+      <% if @active_category.present? %>
+        <%= hidden_field_tag :category, @active_category %>
+      <% end %>
+    <% end %>
+  </section>
+
+  <section class="filter-bar" aria-label="Post filters">
+    <%= link_to "All", posts_path(q: @query.presence), class: ["filter-pill", ("is-active" if @active_category.blank?)] %>
+    <% @categories.each do |category| %>
+      <%= link_to category, posts_path(category: category, q: @query.presence), class: ["filter-pill", ("is-active" if @active_category == category)] %>
+    <% end %>
+  </section>
+
+  <% if @featured_post.present? %>
+    <section class="featured-band">
+      <article class="featured-article">
+        <div class="feature-meta">
+          <span class="category-chip"><%= @featured_post.category %></span>
+          <span><%= @featured_post.display_date %></span>
+          <span><%= @featured_post.estimated_reading_time %></span>
+        </div>
+        <h2><%= link_to @featured_post.title, @featured_post %></h2>
+        <p><%= @featured_post.summary %></p>
+        <div class="article-actions">
+          <%= link_to "Read", @featured_post, class: "btn btn-primary btn-read" %>
+          <%= link_to "Edit", edit_post_path(@featured_post), class: "btn btn-soft btn-edit" %>
+        </div>
+      </article>
+
+      <aside class="editor-note" aria-label="Editorial metrics">
+        <span class="note-label">Archive pulse</span>
+        <strong><%= @posts.size %></strong>
+        <p><%= pluralize(@posts.size, "post") %> matched<%= @query.present? ? " \"#{@query}\"" : "" %>.</p>
+      </aside>
+    </section>
+  <% else %>
+    <section class="empty-state">
+      <p class="eyebrow">No posts yet</p>
+      <h2>Start the archive with a first story.</h2>
+      <%= link_to "New post", new_post_path, class: "btn btn-primary btn-add" %>
+    </section>
+  <% end %>
+
+  <% if @list_posts.any? %>
+    <section class="post-grid" aria-label="Blog posts">
+      <% @list_posts.each do |post| %>
+        <%= render "post", post: post %>
+      <% end %>
+    </section>
+  <% end %>
+</main>

@@ -1,0 +1,81 @@
+<section class="editor-layout">
+  <div class="editor-heading">
+    <p class="eyebrow"><%= local_assigns.fetch(:form_kicker, "Editor") %></p>
+    <h1><%= local_assigns.fetch(:form_title, "Post") %></h1>
+    <p>Shape the headline, context, and publishing details before it lands in the archive.</p>
+  </div>
+
+  <%= form_with(model: post, class: "post-form") do |form| %>
+    <% if post.errors.any? %>
+      <div class="form-errors">
+        <strong><%= pluralize(post.errors.count, "issue") %> needs attention</strong>
+        <ul>
+          <% post.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-section">
+      <div class="field span-two">
+        <%= form.label :title, "Title", class: "field-label" %>
+        <%= form.text_field :title, placeholder: "A precise, memorable headline" %>
+      </div>
+
+      <div class="field span-two">
+        <%= form.label :deck, "Deck", class: "field-label" %>
+        <%= form.text_field :deck, placeholder: "One sentence that frames the story" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :author, "Author", class: "field-label" %>
+        <%= form.text_field :author, placeholder: "Editor name" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :category, "Category", class: "field-label" %>
+        <%= form.text_field :category, placeholder: "Design, Rails, Notes" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :published_at, "Publish date", class: "field-label" %>
+        <%= form.datetime_field :published_at %>
+      </div>
+
+      <div class="field">
+        <%= form.label :reading_minutes, "Reading time", class: "field-label" %>
+        <%= form.number_field :reading_minutes, min: 1, placeholder: "5" %>
+      </div>
+
+      <div class="field span-two">
+        <%= form.label :body, "Article body", class: "field-label" %>
+        <%= form.text_area :body, rows: 14, placeholder: "Write the article. Separate paragraphs with a blank line." %>
+      </div>
+
+      <label class="toggle-field span-two">
+        <%= form.check_box :featured %>
+        <span>
+          <strong>Feature this post</strong>
+          <small>Show it in the highlighted position on the blog index.</small>
+        </span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to "Cancel", post.persisted? ? post_path(post) : posts_path, class: "btn btn-soft" %>
+      <%= form.submit local_assigns.fetch(:form_submit, "Save post"), class: "btn btn-primary btn-save" %>
+    </div>
+  <% end %>
+
+  <aside class="preview-panel">
+    <span class="note-label">Preview shape</span>
+    <h2><%= post.title.presence || "Untitled story" %></h2>
+    <p><%= post.summary.presence || "Your deck or opening paragraph will preview here." %></p>
+    <div class="feature-meta">
+      <span class="category-chip"><%= post.category.presence || "Category" %></span>
+      <span><%= post.author.presence || "Author" %></span>
+      <span><%= post.reading_minutes.presence || 1 %> min</span>
+    </div>
+  </aside>
+</section>

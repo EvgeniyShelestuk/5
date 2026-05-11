@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Inkline</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <%= link_to root_path, class: "brand-lockup" do %>
+          <span class="brand-mark" aria-hidden="true">I</span>
+          <span>
+            <strong>Inkline</strong>
+            <small>Editorial blog</small>
+          </span>
+        <% end %>
+
+        <div class="nav-actions">
+          <%= link_to "Archive", posts_path, class: "nav-link" %>
+          <%= link_to "New post", new_post_path, class: "btn btn-primary btn-add" %>
+        </div>
+      </nav>
+    </header>
+
+    <% if notice.present? %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>
